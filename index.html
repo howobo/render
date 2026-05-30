@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的快速导航</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- 登录遮罩 -->
+  <div id="login-mask" class="login-mask">
+    <div class="login-box">
+      <div class="login-logo">🚀</div>
+      <h1>个人导航</h1>
+      <p class="login-tip">请输入访问密码</p>
+      <form id="login-form" autocomplete="off">
+        <input
+          id="password-input"
+          type="password"
+          placeholder="密码"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit">进入</button>
+      </form>
+      <p id="login-error" class="login-error"></p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">🚀</span>
+        <span class="brand-name">My Navigator</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme-btn" class="icon-btn" title="切换主题">🌓</button>
+        <button id="add-btn" class="primary-btn">+ 添加网址</button>
+        <button id="logout-btn" class="ghost-btn">退出</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-section">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="🔍 搜索已收藏的网址..."
+        />
+      </section>
+
+      <section id="cards" class="cards"></section>
+
+      <p id="empty-tip" class="empty-tip hidden">
+        还没有收藏，点击右上角「+ 添加网址」开始吧
+      </p>
+    </main>
+
+    <footer class="footer">
+      数据保存在本地浏览器（localStorage），换设备不会同步
+    </footer>
+  </div>
+
+  <!-- 添加 / 编辑弹窗 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modal-title">添加网址</h2>
+      <form id="site-form">
+        <label>
+          名称
+          <input id="site-name" type="text" placeholder="例如 GitHub" required />
+        </label>
+        <label>
+          网址
+          <input
+            id="site-url"
+            type="url"
+            placeholder="https://example.com"
+            required
+          />
+        </label>
+        <label>
+          图标 (emoji 或图片 URL，可选)
+          <input id="site-icon" type="text" placeholder="🌐 或 https://..." />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancel-btn" class="ghost-btn">取消</button>
+          <button type="submit" class="primary-btn">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
